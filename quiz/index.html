@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Квиз Twizzle</title>
+<meta name="description" content="Пять вопросов о фигурном катании каждый день и дуэль с другом">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Twizzle">
+<meta property="og:title" content="Квиз о фигурном катании">
+<meta property="og:description" content="Пять вопросов каждый день и дуэль с другом">
+<meta property="og:url" content="https://paalmerr.github.io/icegoes/quiz/">
+<meta property="og:image" content="https://paalmerr.github.io/icegoes/quiz/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4a10a8">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Prata&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { background: #0d052c; }
+  body { margin: 0; color: #fff; font: 500 16px/1.45 Manrope, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+  main { position: relative; max-width: 480px; min-height: 100vh; min-height: 100svh; margin: 0 auto; padding: 0 20px calc(28px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; background: url(bg.jpg) top center / 100% auto no-repeat; }
+  .room { flex: none; height: min(118vw, 566px); }
+  h1 { margin: 0 0 8px; font: 400 42px/1.1 Prata, Georgia, serif; text-align: center; }
+  p { margin: 0 0 24px; text-align: center; color: rgba(255,255,255,.82); text-wrap: balance; }
+  a { display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 28px; margin-bottom: 10px; color: #fff; font-weight: 700; text-decoration: none;
+    border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); transition: transform .3s cubic-bezier(.22,1,.36,1), filter .3s; }
+  a:active { transform: scale(.97); filter: brightness(.9); }
+  a:focus-visible { outline: 2px solid #7cf5d8; outline-offset: 3px; }
+  a.main { background: #fff; color: #0d052c; border-color: #fff; }
+  .hint { margin: 10px 0 0; font-size: 14px; color: #7cf5d8; }
+  .hint[hidden] { display: none; }
+  .stores { margin-top: 26px; }
+  .stores p { margin-bottom: 10px; font-size: 14px; }
+  .stores div { display: flex; gap: 10px; }
+  .stores a { flex: 1; min-height: 48px; font-size: 14px; margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <div class="room"></div>
+  <h1 data-en="Twizzle quiz">Квиз Twizzle</h1>
+  <p data-en="Five questions about figure skating every day, and a duel with a friend">Пять вопросов о фигурном катании каждый день и дуэль с другом</p>
+  <a class="main" data-to="quiz" href="icegoes://quiz" data-en="Open the quiz">Открыть квиз</a>
+  <a data-to="duel" href="icegoes://duel" data-en="Duel with a friend">Дуэль с другом</a>
+  <p class="hint" role="status" hidden data-en="Did not open? Open this page in your browser: the menu in the corner of this window. Or the app is not installed yet">Не открылось? Откройте эту страницу в браузере через меню в углу окна. Или приложение ещё не установлено</p>
+  <div class="stores">
+    <p data-en="No app yet? It is free">Ещё нет приложения? Оно бесплатное</p>
+    <div>
+      <a href="https://apps.apple.com/app/id6838835637">App Store</a>
+      <a href="https://play.google.com/store/apps/details?id=com.icegoes.app">Google Play</a>
+    </div>
+  </div>
+</main>
+<script>
+  // Russian, as in the app, for ru, uk, be and kk phones; English for the rest
+  if (!/^(ru|uk|be|kk)/i.test(navigator.language || 'ru')) {
+    document.documentElement.lang = 'en';
+    document.title = 'Twizzle quiz';
+    document.querySelectorAll('[data-en]').forEach((e) => { e.textContent = e.dataset.en; });
+  }
+  const android = /android/i.test(navigator.userAgent);
+  document.querySelectorAll('[data-to]').forEach((a) => {
+    // Android: the system opens the app itself, or Google Play when it is missing
+    if (android) a.href = 'intent://' + a.dataset.to + '#Intent;scheme=icegoes;package=com.icegoes.app;S.browser_fallback_url=' + encodeURIComponent('https://play.google.com/store/apps/details?id=com.icegoes.app') + ';end';
+    a.addEventListener('click', () => setTimeout(() => { if (!document.hidden) document.querySelector('.hint').hidden = false; }, 1800));
+  });
+</script>
+</body>
+</html>
