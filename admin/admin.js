@@ -712,6 +712,19 @@ async function renderStats(days = 30) {
         <td>${d.ios}</td><td>${d.android}</td><td>${d.active}</td><td>${d.podiums}</td><td>${d.pickers}</td><td>${d.quiz}</td></tr>`).join('')}
     </tbody></table>`;
   app.querySelectorAll('[data-days]').forEach((b) => (b.onclick = () => renderStats(Number(b.dataset.days))));
+  // the quizzes (migration 7900): the daily quiz and the duels, counts only
+  const z = await q(sb.rpc('quiz_stats', { p_days: days }));
+  if (z) {
+    const a = z.totals;
+    const quiz = document.createElement('div');
+    quiz.innerHTML = `<h3>Quizzes</h3>
+      <div class="row" style="flex-wrap:wrap;gap:12px">${tile(z.days[0].started, 'quiz today')}${tile(a.players_7, 'quiz players in 7 days')}${tile(a.players, 'quiz players in all')}${tile(z.days[0].played, 'duels today')}${tile(a.played, 'duels in all')}${tile(a.duelists, 'duel players in all')}</div>
+      <p class="muted small">Quizzes finished ${a.finished}, all five right ${a.perfect}. Duel calls ${a.calls}, played to the end ${a.played}.</p>
+      <table><thead><tr><th>Day</th><th>Quiz players</th><th>Finished</th><th>All five right</th><th>Duel calls</th><th>Duels played</th><th>Duel players</th></tr></thead><tbody>
+        ${z.days.map((d) => `<tr><td>${dayName(d.day)}</td><td><b>${d.started}</b></td><td>${d.finished}</td><td>${d.perfect}</td><td>${d.calls}</td><td>${d.played}</td><td>${d.duelists}</td></tr>`).join('')}
+      </tbody></table>`;
+    app.appendChild(quiz);
+  }
   // Ultra-C battle (migration 7320): players with a bet, finished, and each jump's split; counts only
   const u = await q(sb.rpc('ultra_stats'));
   if (!u) return;
